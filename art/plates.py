@@ -114,7 +114,7 @@ def rate(d, cells):
     return h, t
 
 
-def hero(tall=False):
+def hero(tall=False, plain=False):
     data = heist_rates()
     ground, hair = MARIGOLD, shade(MARIGOLD, 0.72)
     classes = defaultdict(list)
@@ -124,7 +124,7 @@ def hero(tall=False):
     seen = sorted((c for c in classes if c[0] != "B"), key=lambda c: (-len(classes[c]), -learned(c), c))
     unseen = sorted((c for c in classes if c[0] == "B"), key=lambda c: (-len(classes[c]), -learned(c), c))
     assert (len(seen), len(unseen), len(data[0])) == (12, 13, 244)
-    W, H = (900, 1440) if tall else (1600, 900)
+    W, H = (900, 1440) if tall else (1600, 560 if plain else 900)
     m = 56 if tall else 72
     rng, body = random.Random(7), []
     if tall:
@@ -136,9 +136,10 @@ def hero(tall=False):
         body.append(text("Holes it trained on", xa, 488, 36, 600, 88))
         body.append(text("Holes it never saw", xb, 488, 36, 600, 88))
     else:
-        for i, line in enumerate(("I break graders", "before models do.")):
-            body.append(text(line, m - 8, 180 + i * 146, 166, 800, 112, -0.022))
-        top, per, rows, rh = 478, 4, 3, 38
+        if not plain:
+            for i, line in enumerate(("I break graders", "before models do.")):
+                body.append(text(line, m - 8, 180 + i * 146, 166, 800, 112, -0.022))
+        top, per, rows, rh = (138 if plain else 478), 4, 3, 38
         cw = 41.5
         xa, xb = m + 178, m + 178 + 12 * cw + 148
         body.append(text("12 kinds of hole it trained on", xa, top - 36, 32, 600, 92))
@@ -172,7 +173,8 @@ def hero(tall=False):
                 body.append(f'<path d="{"".join(thin)}" stroke="{hair}" stroke-width="1.8" stroke-linecap="round"/>')
             if ink:
                 body.append(f'<path fill="{INK}" d="{"".join(ink)}"/>')
-    svg("hero-tall" if tall else "hero", W, H, ground, body, "I break graders before models do.")
+    name = "heist" if plain else ("hero-tall" if tall else "hero")
+    svg(name, W, H, ground, body, "Reward Heist: how often a 7B model got paid without fixing the code")
 
 
 # ---------- 2. Chain-of-thought edits: 144 runs, one stroke each ----------
@@ -277,4 +279,4 @@ def server():
 
 
 if __name__ == "__main__":
-    hero(); hero(tall=True); cot(); ladder(); server(); packets()
+    hero(plain=True); cot(); ladder(); server(); packets()
