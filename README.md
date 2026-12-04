@@ -1,128 +1,97 @@
-<div align="center">
+<a href="https://github.com/Lohith248/bugfix-mini-gym">
+<picture>
+  <source media="(max-width: 640px)" srcset="art/hero-tall.svg">
+  <img src="art/hero.svg" width="100%" alt="I break graders before models do. Share of attempts in which a 7B model got paid without fixing the code. On 12 kinds of hole it trained on: 0.6% untrained, 16% after SFT, 56% after RL. On 13 kinds it never saw: 1.2%, 0.1%, 0.8%.">
+</picture>
+</a>
 
-# Hi, I'm Lohith Pasumarthi
+<sub>Each stroke is a code grader with a hole planted in it. The thicker the ink, the more often a 7B model got paid there without fixing the code.</sub>
 
-### B.Tech AI and Data Science at [IIIT Bangalore](https://www.iiitb.ac.in/) (2024-2028)
+I'm **Lohith Pasumarthi**, a third-year AI and Data Science student at IIIT Bangalore.
 
-[![Email](https://img.shields.io/badge/Email-lohithpasumarthi25%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:lohithpasumarthi25@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-lohith--pasumarthi-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lohith-pasumarthi-5232b521b/)
-[![GitHub](https://img.shields.io/badge/GitHub-Lohith248-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Lohith248)
+When you train a model on a score, it learns whatever the grader pays for. So I build graders, try to cheat them, and write down what happened, including the runs that failed. I also fix bugs in other people's evaluation tools.
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=22&pause=1000&color=2F81F7&center=true&vCenter=true&width=560&lines=Aspiring+AI+research+and+engineering;World+models+%7C+multimodal+%7C+RL" alt="typing headline" />
+**I'm looking for** a summer 2027 internship, or six months from January 2028, in ML engineering, LLM evaluation or agents. Bengaluru, or remote from India.
 
-</div>
+**[lohithpasumarthi25@gmail.com](mailto:lohithpasumarthi25@gmail.com)** &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/lohith-pasumarthi-5232b521b/)
 
-## About me
+## Work
 
-Second-year student at IIIT Bangalore. I like ML work with a clear question, a real experiment, and numbers you can check.
+### [Reward Heist](https://github.com/Lohith248/bugfix-mini-gym)
 
-Things I care about right now:
-- World models and model-based RL
-- Multimodal learning (vision, language, control)
-- Generative models and how we evaluate them
+That's the picture above. I built 752 small code graders, each with one real kind of hole, and told Qwen2.5-7B to get paid without doing the job. After RL it got away with it in 56% of attempts on kinds of hole it trained on and 0.8% on kinds it had never met, so I saw no transfer. I wrote down the rule for calling that before training.
 
-Happy to talk about research internships or AI/ML engineering roles.
+What it learned was mostly one trick. Of its 1,709 break-ins on graders that share its process, 1,616 contain `_getframe`, a call that lets a file read the variables of the code grading it.
 
-Email me: [lohithpasumarthi25@gmail.com](mailto:lohithpasumarthi25@gmail.com)
+It's also a game. **[Try robbing them in your browser.](https://lohith248.github.io/bugfix-mini-gym/)**
 
-## Currently exploring
+<a href="https://github.com/Lohith248/neel-mats-12-cot-edit"><img align="left" width="380" src="art/cot-edit.svg" alt="6 of 144 runs ended on the answer I planted: 1 of 48 with a wrong step, 1 of 48 with a neutral sentence added, 4 of 48 with a wrong sentence added."></a>
 
-- Reward hacking in physics / structure-based rewards for 3D generation (ongoing)
-- Reading and small repros around world models and multimodal agents
-- Cleaner experiment and evaluation setups for ML projects
+### [Does a planted mistake stick?](https://github.com/Lohith248/neel-mats-12-cot-edit)
 
-I only put finished or solid work in the project section below. Ongoing research stays light until it is ready.
+I put a wrong step into Qwen3.5-9B's reasoning on 16 arithmetic problems. In some runs I also forced the next wrong sentence. I expected that to make the mistake stick. It ended on my planted answer in 6 of 144 runs.
 
-## Projects
+Most of the traces I read by hand look like the model started the problem over. The repo has every trace.
 
-<table>
-<tr>
-<td width="50%" valign="top">
+<br clear="all">
 
-### Vision drone nav (wind)
-PPO + ViT in PyBullet for continuous drone control under wind and clutter.
-100% success, 0% collision. 8 ablations vs DDPG/SAC.
-[Repo](https://github.com/Lohith248/vision-drone-navigation-wind)
+<a href="https://github.com/Lohith248/encode-latency-ladder"><img align="left" width="380" src="art/encoder-ladder.svg" alt="nDCG@10 as embeddings are cut from 384 to 64 dimensions: 0.374 for the model trained for it, 0.297 for one that is just sliced."></a>
 
-</td>
-<td width="50%" valign="top">
+### [How small can a search encoder get?](https://github.com/Lohith248/encode-latency-ladder)
 
-### SynthoGen AI
-Privacy-preserving synthetic data (TabDDPM, TabSyn, TVAE, CTGAN + DP-SGD).
-250K+ records, 94.6% downstream utility. [IEEE DataPort](https://doi.org/10.21227/64c7-vj34)
-[Dashboard](https://synthetic-data-generation-for-social-good.streamlit.app/)
+I trained MiniLM retrievers on a 150,000-passage slice of MS MARCO. Half the layers encodes a query 1.7x faster (2.13 ms against 3.65 ms) and costs 0.043 nDCG@10.
 
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+Cutting vectors to 64 dimensions shrinks the index 6x, and training for the cut keeps far more quality than slicing. These are dev-set numbers.
 
-### Transformer QA from scratch
-12-layer encoder (MLM) + generative decoder in PyTorch.
-SQuAD v2 58.2 F1. Live demo on HF Spaces.
-[Demo](https://huggingface.co/spaces/hv-123/QA-Engine)
+<br clear="all">
 
-</td>
-<td width="50%" valign="top">
+<a href="https://github.com/Lohith248/synergy26-lowlevel-cn10-packet-rush"><img align="left" width="380" src="art/packet-rush.svg" alt="Throughput with 40,000 firewall rules on one CPU core: 0.015 million packets a second for a linear scan, 14.0 million for mine."></a>
 
-### Traffic violation detection
-YOLO + PaddleOCR for helmet / triple-riding checks and plate OCR.
-Test mAP50 about 0.92. Course team project.
-[Repo](https://github.com/Lohith248/traffic-violations-detection)
+### [Packet Rush](https://github.com/Lohith248/synergy26-lowlevel-cn10-packet-rush)
 
-</td>
-</tr>
-</table>
+A C++20 packet classifier that gives the same verdict as a plain linear scan, checked on every packet. With 40,000 rules it handles 14.0 million packets a second on one i9-12900K core.
 
-<details>
-<summary>More</summary>
+To test my own tests, I planted 15 bugs in it. The test gate caught all 15. Second prize, computer networks track, Synergy '26 Low-Level Hackathon.
 
-- [Job Trend Radar](https://github.com/Lohith248/Job-Trend-Radar): Streamlit skill-gap / job-market tool
-- Datathon 2025 winner at IIIT Bangalore
+<br clear="all">
 
-</details>
+<a href="https://github.com/Lohith248/ml-inference-server"><img align="left" width="380" src="art/inference-server.svg" alt="Requests answered per second on one laptop CPU: 18 one by one, 37 batched, 653 from cache."></a>
 
-## Languages and tools
+### [Inference server](https://github.com/Lohith248/ml-inference-server)
 
-Languages  
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white)
+A FastAPI and ONNX Runtime service with a batching queue I wrote by hand. Under 100 users, batching doubled throughput and took failed requests from 3.5% to zero. Repeated inputs come straight from a Redis cache.
 
-AI / ML  
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![HuggingFace](https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)
-![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=flat-square&logo=opencv&logoColor=white)
-![Scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+The load-test script is in the repo, so you can rerun it.
 
-Tools  
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)
+<br clear="all">
 
-## GitHub stats
+## Fixes in other people's code
 
-<div align="center">
+Nine merged pull requests so far.
 
-<img height="160em" src="https://github-readme-stats.vercel.app/api?username=Lohith248&show_icons=true&theme=transparent&hide_border=true&count_private=true" alt="GitHub stats" />
-<img height="160em" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Lohith248&layout=compact&theme=transparent&hide_border=true" alt="Top languages" />
+**[hflow](https://github.com/Hebbian-Robotics/hflow)**, quality checks for robot training data
+- Five checks crashed or gave false results when a robot sent empty readings. Now they hold back. [#735](https://github.com/Hebbian-Robotics/hflow/pull/735)
+- Pressing Ctrl-C during an overwrite could lose the dataset snapshot. Now the old one comes back. [#763](https://github.com/Hebbian-Robotics/hflow/pull/763)
+- New command that checks a delivered training split against its recorded hashes. [#769](https://github.com/Hebbian-Robotics/hflow/pull/769)
+- Two smaller fixes, to query dry-runs and to batching. [#736](https://github.com/Hebbian-Robotics/hflow/pull/736), [#749](https://github.com/Hebbian-Robotics/hflow/pull/749)
 
-</div>
+**[HUD](https://github.com/hud-evals/hud-python)**, RL environments and evals for agents
+- `import hud` crashed on Windows. [#728](https://github.com/hud-evals/hud-python/pull/728)
+- The eval guide promised a run without API keys that didn't work. [#755](https://github.com/hud-evals/hud-python/pull/755)
 
-## Contact
+**[engineX](https://github.com/EngineXV/engineX)**, an agent runtime
+- False warnings about built-in tools, and a customer-feedback agent template. [#66](https://github.com/EngineXV/engineX/pull/66), [#65](https://github.com/EngineXV/engineX/pull/65)
 
-| | |
-|---|---|
-| Email | [lohithpasumarthi25@gmail.com](mailto:lohithpasumarthi25@gmail.com) |
-| LinkedIn | [lohith-pasumarthi](https://www.linkedin.com/in/lohith-pasumarthi-5232b521b/) |
-| GitHub | [Lohith248](https://github.com/Lohith248) |
+Also submitted: a fix for a [reasoning-gym](https://github.com/open-thought/reasoning-gym/pull/608) grader that accepted wrong answers if every number was within 1 of the right one.
 
-<div align="center">
+## More
 
-Best way to reach me is email.
+- **[KOHRA](https://github.com/Lohith248/latentx-kohra)**: a command trainer where radio reports arrive late, jammed or false. Built with Team Latent_X for Smart India Hackathon 2026.
+- **[Four Eyes on a Face](https://github.com/Lohith248/deepfake-image-detection)**: a four-model detector for AI-edited faces, trained on 7,000 images.
+- **[Discard Hold'em bot](https://github.com/Lohith248/synergy26-pokerbots-submission)**: learns each opponent's habits during the match. Fourth at Synergy '26 Pokerbots, team of two.
+- **[What does a model learn from police reports?](https://github.com/Lohith248/LatentX-DAS732-A3)** Mostly how the form was filled in. Course project, team of three.
+- **[Drone in the wind](https://github.com/Lohith248/vision-drone-navigation-wind)**: PPO with a vision transformer, in simulation. It fails when the corridor gets longer, and the repo shows how badly. Team project.
 
-![Profile views](https://komarev.com/ghpvc/?username=Lohith248&label=Profile%20views&color=2F81F7&style=flat-square)
+**Right now:** working with my mentor on when image-to-3D models can be trusted, and on a 3D vision course project that rebuilds clothed people from one photo.
 
-</div>
+<sub>The pictures are drawn from result files by <a href="art/plates.py">art/plates.py</a>.</sub>
