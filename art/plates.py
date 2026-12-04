@@ -253,7 +253,7 @@ def packets():
     body.append(text("40,000 firewall rules, one CPU core", 50, 208, 35, 600, 92))
     body.append(text("linear scan: 0.015 million packets a second", 50, 284, 27, 600, 92))
     body.append(f'<path fill="{INK}" d="{dab(rng, 53, 302, 44, max(full * base / ours, 2.4))}"/>')
-    body.append(text("mine: 14.0 million", 50, 402, 27, 600, 92))
+    body.append(text("ours: 14.0 million", 50, 402, 27, 600, 92))
     for k in range(21):
         y, end = 432 + k * 4.4, 52 + full * (1 if k == 9 else 1 - abs(rng.gauss(0, .035)))
         bow = math.sin(k / 20 * math.pi) * 5

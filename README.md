@@ -45,13 +45,13 @@ Cutting vectors to 64 dimensions shrinks the index 6x, and training for the cut 
 
 <br clear="all">
 
-<a href="https://github.com/Lohith248/synergy26-lowlevel-cn10-packet-rush"><img align="left" width="380" src="art/packet-rush.svg" alt="Throughput with 40,000 firewall rules on one CPU core: 0.015 million packets a second for a linear scan, 14.0 million for mine."></a>
+<a href="https://github.com/Lohith248/synergy26-lowlevel-cn10-packet-rush"><img align="left" width="380" src="art/packet-rush.svg" alt="Throughput with 40,000 firewall rules on one CPU core: 0.015 million packets a second for a linear scan, 14.0 million for ours."></a>
 
 ### [Packet Rush](https://github.com/Lohith248/synergy26-lowlevel-cn10-packet-rush)
 
 A C++20 packet classifier that gives the same verdict as a plain linear scan, checked on every packet. With 40,000 rules it handles 14.0 million packets a second on one i9-12900K core.
 
-To test my own tests, I planted 15 bugs in it. The test gate caught all 15. Second prize, computer networks track, Synergy '26 Low-Level Hackathon.
+To test our own tests, we planted 15 bugs in it. The test gate caught all 15. Second prize, computer networks track, Synergy '26 Low-Level Hackathon. Team of two.
 
 <br clear="all">
 
